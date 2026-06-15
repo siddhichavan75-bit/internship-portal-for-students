@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NashikIntern</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+{% if messages %}
+  {% for message in messages %}
+    <div style="padding:10px; margin:10px; background:#d4edda; color:#155724;">
+        {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">NashikIntern</a>
+
+        <div class="nav-right">
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'post_job' %}" class="post-btn">
+                    + Post Internship
+                </a>
+
+                <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link"
+                        style="background:none; border:none; cursor:pointer;">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-link">Login</a>
+                <a href="{% url 'signup' %}" class="join-btn">Join Now</a>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+<div class="feed">
+
+    {% for job in jobs %}
+    <div class="card">
+
+        <div class="card-header">
+            <div>
+                <div class="company">{{ job.company_name }}</div>
+                <div class="posted-date">{{ job.posted_on|date:"d M Y" }}</div>
+            </div>
+        </div>
+
+        <div class="role">{{ job.role }}</div>
+        <div class="location">📍 {{ job.location }}</div>
+
+        <div class="info-grid">
+            <div>
+                <span class="info-title">Duration</span>
+                <span class="info-value">{{ job.duration }}</span>
+            </div>
+            <div>
+                <span class="info-title">Stipend</span>
+                <span class="info-value">{{ job.stipend }}</span>
+            </div>
+        </div>
+
+        <div class="description">
+            {{ job.description }}
+        </div>
+
+        <div class="btn-group">
+            <a href="{% url 'apply_now' job.pk %}" class="btn-main">
+                Register Now
+            </a>
+
+            {% if job.author == user %}
+            <div class="admin-controls">
+                <a href="{% url 'view_applicants' job.pk %}" class="btn-sub">
+                    Applicants ({{ job.applications.count }})
+                </a>
+                <a href="{% url 'edit_job' job.pk %}" class="btn-sub">Edit</a>
+                <a href="{% url 'delete_job' job.pk %}" class="btn-sub danger">
+                    Delete
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+    {% empty %}
+        <p class="empty-state">No internships posted yet.</p>
+    {% endfor %}
+
+</div>
+
+{% if user.is_authenticated %}
+<a href="{% url 'post_job' %}" class="fab">+</a>
+{% endif %}
+
+</body>
+</html>

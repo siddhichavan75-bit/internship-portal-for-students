@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f3f2ef;
+    color: #1d2226;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #0a66c2;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-weight: 600;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-join {
+    background: white;
+    color: #0a66c2;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* FEED */
+.feed {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    font-size: 13px;
+    color: #65676b;
+}
+
+.company {
+    font-weight: 600;
+    color: #1d2226;
+}
+
+.posted-date {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.role {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 10px 0 5px;
+}
+
+.location {
+    font-size: 14px;
+    color: #0a66c2;
+    font-weight: 500;
+}
+
+/* INFO GRID */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.info-title {
+    display: block;
+    font-size: 12px;
+    color: #65676b;
+}
+
+.info-value {
+    font-weight: 600;
+}
+
+/* DESCRIPTION */
+.description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* BUTTONS */
+.btn-group {
+    margin-top: 20px;
+}
+
+.btn-main {
+    display: block;
+    text-align: center;
+    background: #0a66c2;
+    color: white;
+    padding: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-main:hover {
+    background: #004182;
+}
+
+.admin-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.btn-sub {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #0a66c2;
+    color: #0a66c2;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-sub:hover {
+    background: #e7f3ff;
+}
+
+.btn-sub.danger {
+    border-color: #cc0000;
+    color: #cc0000;
+}
+
+.btn-sub.danger:hover {
+    background: #ffe6e6;
+}
+
+/* FAB */
+.fab {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #0a66c2;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* EMPTY */
+.empty-state {
+    text-align: center;
+    margin-top: 100px;
+    color: #777;
+}   
+
+/* FORM PAGE */
+.form-container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-container h2 {
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.post-btn {
+    background: white;
+    color: #0a66c2;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid white;
+    transition: 0.3s;
+}
+
+.post-btn:hover {
+    background: #e6f0fa;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.join-btn {
+    background: white;
+    color: #0a66c2;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+

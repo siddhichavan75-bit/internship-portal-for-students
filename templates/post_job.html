@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Internship | NashikIntern</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">NashikIntern</a>
+
+        <div class="nav-right">
+            <a href="/" class="nav-link">Back to Feed</a>
+        </div>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h2>Post New Internship</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Company Name</label>
+        {{ form.company_name }}
+
+        <label>Role</label>
+        {{ form.role }}
+
+        <label>Location</label>
+        {{ form.location }}
+
+        <label>Duration</label>
+        {{ form.duration }}
+
+        <label>Stipend</label>
+        {{ form.stipend }}
+
+        <label>Description</label>
+        {{ form.description }}
+
+        <label>Company Email</label>
+        {{ form.company_email }}
+
+    
+
+        <button type="submit" class="btn-main">
+            Publish Internship
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants | NashikIntern</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f0f2f5; margin: 0; padding: 15px; }
+        .header { background: #0a66c2; color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .back-btn { color: white; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 10px; }
+        .applicant-card { background: white; padding: 15px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 12px; position: relative; }
+        .name { font-weight: bold; font-size: 18px; color: #1c1e21; display: block; }
+        .email { color: #65676b; font-size: 14px; margin: 5px 0; display: block; }
+        .resume-link { display: inline-block; margin-top: 10px; background: #e7f3ff; color: #0a66c2; text-decoration: none; font-weight: bold; padding: 8px 15px; border-radius: 5px; font-size: 14px; }
+        .date { font-size: 11px; color: #999; margin-top: 10px; display: block; }
+        .empty-state { text-align: center; padding: 50px 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/" class="back-btn">← Back to Feed</a>
+        <h2 style="margin:0;">Applicants for {{ internship.role }}</h2>
+<p style="margin: 5px 0 0 0; opacity: 0.9;">Company: {{ internship.company_name }} | Total: {{ applicants.count }}</p> 
+    </div>
+
+    <div style="max-width: 600px; margin: auto;">
+        {% for app in applicants %}
+        <div class="applicant-card">
+           <span class="name">{{ app.name }}</span>
+<span class="email">📧 {{ app.email }}</span>
+
+{% if app.resume %}
+<a href="{{ app.resume.url }}" target="_blank" class="resume-link">
+    View Resume ↗
+</a>
+{% else %}
+<span>No Resume Uploaded</span>
+{% endif %}
+
+<span class="date">Applied on: {{ app.applied_on|date:"d M Y, h:i A" }}</span>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <h3>No applications yet</h3>
+            <p>Once students register for this role, they will appear here.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
